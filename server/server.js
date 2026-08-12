@@ -52,7 +52,7 @@ OrderItem.belongsTo(MenuItem,{
 });
 
 
-sequelize.sync({  })
+sequelize.sync({ alter:true })
   .then(() => console.log("Tables synced ✅"))
   .catch(err => console.error("Sync error:", err));
 
