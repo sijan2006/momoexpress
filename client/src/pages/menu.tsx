@@ -7,7 +7,6 @@ function Menu() {
   const [menu, setMenu] = useState<any[]>([]);
   const [cart, setCart] = useState<any[]>([]);
   const [category, setCategory] = useState("ALL");
-  const [imgLoaded, setImgLoaded] = useState(false);
   const [placingOrder, setPlacingOrder] = useState(false);
   const [orderType, setOrderType] = useState("DINEIN");
   const [loading, setLoading] = useState(true);

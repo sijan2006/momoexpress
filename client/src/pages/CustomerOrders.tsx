@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
-import PageContainer from "../components/pageContainer";
+
 
 function CustomerOrders() {
   const [orders, setOrders] = useState<any[]>([]);
