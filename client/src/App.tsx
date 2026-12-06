@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from "react-router-dom"
+import { Routes, Route, Link,useNavigate } from "react-router-dom"
 import {  useState } from "react";
 import Home from "./pages/home"
 import Menu from "./pages/menu"
@@ -16,6 +16,7 @@ import Footer from "./components/footer"
 function App() {
 
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   
   console.log("USER IN APP:", user);
@@ -55,7 +56,7 @@ function App() {
         <button
           onClick={() => {
             logout();
-            window.location.href = "/login";
+            navigate("/login", { replace: true });
           }}
           className="bg-red-500 text-white px-4 py-2 rounded-lg"
         >
@@ -125,7 +126,7 @@ function App() {
         <button
           onClick={() => {
             logout();
-            window.location.href = "/login";
+            navigate("/login", { replace: true });
           }}
           className="w-full bg-red-500 text-white py-2 rounded-lg"
         >
