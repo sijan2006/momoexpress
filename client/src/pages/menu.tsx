@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { useNavigate } from "react-router-dom";
-
+import LoadingSpinner from "../components/LoadingSpinner";
 
 function Menu() {
   const [menu, setMenu] = useState<any[]>([]);
@@ -20,11 +20,13 @@ function Menu() {
         setMenu(res.data);
       } catch (error) {
         console.error(error);
+      }finally {
+        setLoading(false);
       }
     };
 
     fetchMenu();
-    setLoading(false);
+
   }, []);
 
   const addToCart = (item: any) => {
@@ -176,27 +178,7 @@ function Menu() {
   </div>
 )}
 
-              {loading ? (
-  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-    {[1, 2, 3, 4].map((i) => (
-      <div
-        key={i}
-        className="bg-white rounded-2xl shadow-md overflow-hidden animate-pulse"
-      >
-        <div className="h-48 bg-orange-100"></div>
-        <div className="p-5 space-y-3">
-          <div className="h-4 bg-orange-100 rounded w-3/4"></div>
-          <div className="h-3 bg-orange-100 rounded w-full"></div>
-          <div className="h-4 bg-orange-100 rounded w-1/4"></div>
-        </div>
-      </div>
-    ))}
-  </div>
-) : (
-  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-    {/* real menu here */}
-  </div>
-)}
+{loading && <LoadingSpinner message="Loading menu…" />}
       
               {/* Menu Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
