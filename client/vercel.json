@@ -1,5 +1,10 @@
 {
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/login", "destination": "/index.html" }
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/menu", "destination": "/index.html" },
+    { "source": "/register", "destination": "/index.html" },
+    { "source": "/my-orders", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" }
   ]
 }
